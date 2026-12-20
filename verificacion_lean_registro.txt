@@ -1,0 +1,29 @@
+﻿=== REGISTRO DE VERIFICACION FORMAL — TEOREMA #1170 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-20 11:52:02
+TOOLCHAIN: leanprover/lean4:v4.36.0 + Mathlib v4.36.0 (serie, LEAN_NUM_THREADS=1, -j 1)
+PAQUETE: Teorema1170CierreM0Nueve150M5B
+
+--- [1/2] Teorema1170CierreM0Nueve150M5B.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_81.cierre_algebraico_m0_nueve_150M_y_5B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+--- [2/2] Teorema1170CierreM0Nueve150M5BVerificado.lean ---
+'Teorema1170CierreM0Nueve150M5BVerificado.clasificacion_exacta_mod5_m0_nueve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema1170CierreM0Nueve150M5BVerificado.optimalidad_cotas_150M_y_5B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema1170CierreM0Nueve150M5BVerificado.escalera_cierre_37_y_41_y_contrapositivo_1170' depends on axioms: [propext,
+ Quot.sound]
+'Teorema1170CierreM0Nueve150M5BVerificado.necesidad_hipotesis_teorema_1170' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema1170CierreM0Nueve150M5BVerificado.teorema_1170_maestro' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0

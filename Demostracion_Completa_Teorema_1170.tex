@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#1170 de MILO}\\[0.4em]
+\large Cierre algebraico de $m_0 = 9$ hasta $N_* \le 150.863.418$ y $N_* \le 5.075.045.407$, clasificaci\'on m\'odulo $5$, escalera superior y testigos}
+\author{Guillermo Antonio Rojas Avil\'es\\
+Proyecto MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026 (Honda, Tolima)}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+En el problema de los cuadrados m\'agicos $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3 E$ y primitividad), el Proyecto MILO cerr\'o los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) y concentra su esfuerzo formal en el nivel triprimo $N_3$ ($\omega(E) = 3$). En la Secci\'on~8.81 (\path{FORMAL_N3/CierreAlgebraicoM0Nueve_8_81.lean}), el sector $m_0 = 9$ dentro de la rama $17 \mid m_G$ se reduce a la ecuaci\'on diof\'antica
+\[
+G^2 + 8 L_0^2 = 289 N_*,
+\]
+con descomposici\'on de escala $G = d' G_1$, $41\,761 \le G_1$, $5 \le d'$ y $(5 \nmid G \implies 29 \le d')$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#1170 (\path{cierre_algebraico_m0_nueve_150M_y_5B}).}
+Para todos los naturales $G, d', G_1, L_0, N_* \in \mathbb{N}$ que satisfacen
+\[
+G = d' G_1, \qquad 41\,761 \le G_1, \qquad 5 \le d', \qquad (5 \nmid G \implies 29 \le d'), \qquad G^2 + 8 L_0^2 = 289 N_*,
+\]
+se cumplen incondicionalmente:
+\begin{align*}
+\text{(a)}\;& 150\,863\,419 \le N_*, \\
+\text{(b)}\;& \bigl(N_* \bmod 5 = 1 \lor N_* \bmod 5 = 4\bigr) \implies 5\,075\,045\,408 \le N_*.
+\end{align*}
+
+\noindent\textbf{Motores estructurales formalizados en el paquete:}
+\begin{enumerate}
+\item \emph{Motor 1 (Clasificaci\'on exacta m\'odulo $5$):} $5 \mid G \implies N_* \bmod 5 \in \{0, 2, 3\}$, y bajo $\gcd(G, N_*) = 1$ necesariamente $N_* \bmod 5 \in \{2, 3\}$.
+\item \emph{Motor 2 (Optimalidad exacta de techos):} $208\,805^2 = 289 \cdot 150\,863\,418 + 223$ y $1\,211\,069^2 = 289 \cdot 5\,075\,045\,407 + 138$.
+\item \emph{Motor 3 (Escalera superior y contrapositivo):} $d' \ge 37 \implies N_* \ge 8\,261\,280\,812$, $d' \ge 41 \implies N_* \ge 10\,144\,056\,279$, y $N_* \le 150\,863\,418 \implies \neg(5 \le d')$.
+\item \emph{Motor 4 (Necesidad de hip\'otesis):} testigos exactos $N_* = 150\,865\,497$ (sin $N_* \bmod 5 \in \{1, 4\}$) y $N_* = 1\,857$ (sin $41\,761 \le G_1$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La presente demostraci\'on cierra incondicionalmente el Teorema~\#1170 y sus cuatro motores en Lean~4.36.0 y SymPy. El cierre global de $N_3$ y la resoluci\'on general del problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos.
+
+\section{Paso 1: Demostraci\'on de la cota general $150\,863\,419 \le N_*$}
+
+Supongamos $G = d' G_1$, $41\,761 \le G_1$, $5 \le d'$ y $G^2 + 8 L_0^2 = 289 N_*$.
+
+\begin{enumerate}
+\item Dado que $8 L_0^2 \ge 0$ sobre $\mathbb{N}$, la igualdad $G^2 + 8 L_0^2 = 289 N_*$ implica directamente
+\[
+G^2 \le 289 N_*.
+\]
+\item Por monoton\'ia del producto en $\mathbb{N}$ aplicada a $5 \le d'$ y $41\,761 \le G_1$:
+\[
+G = d' G_1 \ge 5 \cdot 41\,761 = 208\,805.
+\]
+\item Elevando al cuadrado sobre $\mathbb{N}$ se obtiene
+\[
+G^2 \ge 208\,805^2 = 43\,599\,528\,025.
+\]
+\item Calculando la divisi\'on eucl\'idea exacta de $208\,805^2$ entre $289$:
+\[
+289 \cdot 150\,863\,418 = 43\,599\,527\,802, \qquad 43\,599\,528\,025 = 289 \cdot 150\,863\,418 + 223.
+\]
+\item Por consiguiente,
+\[
+289 \cdot 150\,863\,418 < 208\,805^2 \le G^2 \le 289 N_*,
+\]
+de donde $150\,863\,418 < N_*$, es decir, $150\,863\,419 \le N_*$. Esto demuestra el inciso (a) y, por contraposici\'on, la parte $N_* \le 150\,863\,418 \implies \neg(5 \le d')$ del Motor~3.
+\end{enumerate}
+
+\section{Paso 2: Clasificaci\'on exacta m\'odulo $5$ y exclusi\'on de $5 \mid G$}
+
+Analizamos ahora la ecuaci\'on $G^2 + 8 L_0^2 = 289 N_*$ m\'odulo $5$ bajo la hip\'otesis $5 \mid G$ (Motor~1 y paso central del inciso (b)).
+
+\begin{enumerate}
+\item Si $5 \mid G$, entonces $5 \mid G^2$, por lo que $G^2 \bmod 5 = 0$.
+\item Para todo $L_0 \in \mathbb{N}$, el resto $r = L_0 \bmod 5$ pertenece a $\{0, 1, 2, 3, 4\}$, y sus cuadrados m\'odulo $5$ son:
+\[
+0^2 \equiv 0, \quad 1^2 \equiv 1, \quad 2^2 \equiv 4, \quad 3^2 \equiv 4, \quad 4^2 \equiv 1 \pmod 5.
+\]
+As\'i, $L_0^2 \bmod 5 \in \{0, 1, 4\}$.
+\item Multiplicando por $8 \equiv 3 \pmod 5$ y sumando $G^2 \equiv 0 \pmod 5$:
+\[
+(G^2 + 8 L_0^2) \bmod 5 = (3 \cdot (L_0^2 \bmod 5)) \bmod 5 \in \{0, 3, 2\}.
+\]
+\item En el miembro derecho, como $289 = 5 \cdot 57 + 4 \equiv 4 \pmod 5$, se tiene $(289 N_*) \bmod 5 = (4 \cdot (N_* \bmod 5)) \bmod 5$. La Tabla~\ref{tab:mod5_1170} recorre las cinco clases de $N_* \bmod 5$.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|l|}
+\hline
+$N_* \bmod 5$ & $(289 N_*) \bmod 5$ & \textbf{\textquestiondown En $\{0, 2, 3\}$?} & \textbf{Consecuencia bajo $5 \mid G$} \\
+\hline
+$0$ & $0$ & S\'i ($L_0 \equiv 0$) & Admisible solo si $5 \mid N_*$ (contradice $\gcd(G, N_*) = 1$) \\
+$1$ & $4$ & No & Imposible: fuerza $5 \nmid G$ \\
+$2$ & $3$ & S\'i ($L_0 \equiv \pm 1$) & Admisible con $\gcd(G, N_*) = 1$ \\
+$3$ & $2$ & S\'i ($L_0 \equiv \pm 2$) & Admisible con $\gcd(G, N_*) = 1$ \\
+$4$ & $1$ & No & Imposible: fuerza $5 \nmid G$ \\
+\hline
+\end{tabular}
+\tablacaption{Tabla exhaustiva m\'odulo $5$ de $G^2 + 8 L_0^2 = 289 N_*$ cuando $5 \mid G$.}
+\label{tab:mod5_1170}
+\end{center}
+
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item De la Tabla~\ref{tab:mod5_1170} se concluye inmediatamente que $5 \mid G \implies N_* \bmod 5 \in \{0, 2, 3\}$.
+\item Si adem\'as $\mathrm{Nat.Coprime}(G, N_*)$, entonces $5 \mid G$ y $5 \mid N_*$ implicar\'ian $5 \mid \gcd(G, N_*) = 1$, imposible; luego $N_* \bmod 5 \ne 0$ y necesariamente $N_* \bmod 5 \in \{2, 3\}$.
+\end{enumerate}
+
+\section{Paso 3: Salto algebraico a $5\,075\,045\,408 \le N_*$ y escalones superiores}
+
+\begin{enumerate}
+\item Supongamos $N_* \bmod 5 = 1$ o $N_* \bmod 5 = 4$. Por el Paso~2 resulta $5 \nmid G$.
+\item Aplicando la hip\'otesis $5 \nmid G \implies 29 \le d'$, obtenemos $29 \le d'$, y por monoton\'ia del producto con $41\,761 \le G_1$:
+\[
+G = d' G_1 \ge 29 \cdot 41\,761 = 1\,211\,069.
+\]
+\item Elevando al cuadrado y realizando la divisi\'on eucl\'idea exacta entre $289$:
+\[
+1\,211\,069^2 = 1\,466\,688\,122\,761 = 289 \cdot 5\,075\,045\,407 + 138.
+\]
+\item Puesto que $289 \cdot 5\,075\,045\,407 < 1\,211\,069^2 \le G^2 \le 289 N_*$, concluimos $5\,075\,045\,408 \le N_*$. Esto completa la demostraci\'on del inciso (b) del Teorema~\#1170 y del Motor~2.
+\item Aplicando el mismo esquema al Motor~3 (declaraci\'on \path{escalera_cierre_37_y_41_y_contrapositivo_1170}):
+\begin{itemize}
+\item Si $37 \le d'$, entonces $G \ge 37 \cdot 41\,761 = 1\,545\,157$ y $1\,545\,157^2 = 289 \cdot 8\,261\,280\,811 + 270$, de donde $8\,261\,280\,812 \le N_*$.
+\item Si $41 \le d'$, entonces $G \ge 41 \cdot 41\,761 = 1\,712\,201$ y $1\,712\,201^2 = 289 \cdot 10\,144\,056\,278 + 59$, de donde $10\,144\,056\,279 \le N_*$.
+\item \emph{Contrapositivo sobre testigos hist\'oricos:} si $N_* \le 150\,863\,418$ y $41\,761 \le G_1$, entonces no puede cumplirse $5 \le d'$. En la cadena completa de la Secci\'on~8.81 (Teoremas~\#1167--\#1169), la coprimalidad $\gcd(G, N_*) = 1$ junto con el choque cuadr\'atico m\'odulo~$17$ ($\neg\,\mathrm{IsSquare}(G : \mathrm{ZMod}\, 17)$ frente a $\mathrm{IsSquare}(G_1 : \mathrm{ZMod}\, 17)$) fuerza autom\'aticamente $5 \le d'$; por tanto, todo testigo con $N_* \le 150\,863\,418$ ---incluidos los $35$ testigos registrados entre $12\,551\,425$ y $54\,309\,963$ en las Secciones~8.78--8.80--- viola necesariamente $\gcd(G, N_*) = 1$.
+\end{itemize}
+\end{enumerate}
+
+\section{Paso 4: Necesidad de hip\'otesis y verificaci\'on en SymPy}
+
+Los dos testigos del Motor~4 (\path{necesidad_hipotesis_teorema_1170}), verificados en aritm\'etica exacta por \path{PRUEBAS/verificar_teorema_1170_sympy.py} (\path{TEOREMA_1170_SYMPY_OK}), prueban que las hip\'otesis del Teorema~\#1170 no pueden relajarse:
+
+\begin{enumerate}
+\item \emph{Necesidad de $N_* \bmod 5 \in \{1, 4\}$ para el salto a $5\,075\,045\,408$:} Con $G = 208\,805 = 5 \cdot 41\,761$, $d' = 5$, $G_1 = 41\,761$ y $L_0 = 274$:
+\[
+208\,805^2 + 8 \cdot 274^2 = 43\,599\,528\,025 + 600\,608 = 43\,600\,128\,633 = 289 \cdot 150\,865\,497.
+\]
+Aqu\'i $N_* = 150\,865\,497 \equiv 2 \pmod 5$, cumple todas las hip\'otesis del inciso (a) ($150\,863\,419 \le N_*$), pero $N_* < 5\,075\,045\,408$.
+\item \emph{Necesidad de $41\,761 \le G_1$:} Con $G = 5 = 5 \cdot 1$, $d' = 5$, $G_1 = 1 < 41\,761$ y $L_0 = 259$:
+\[
+5^2 + 8 \cdot 259^2 = 25 + 536\,648 = 536\,673 = 289 \cdot 1\,857,
+\]
+donde $N_* = 1\,857 < 150\,863\,419$.
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$d'$ & $G_{\min}$ & $G_{\min}^2$ & \textbf{Divisi\'on por $289$} & \textbf{Cota $N_* \ge$} \\
+\hline
+$5$ & $208\,805$ & $43\,599\,528\,025$ & $289 \cdot 150\,863\,418 + 223$ & $150\,863\,419$ \\
+$29$ & $1\,211\,069$ & $1\,466\,688\,122\,761$ & $289 \cdot 5\,075\,045\,407 + 138$ & $5\,075\,045\,408$ \\
+$37$ & $1\,545\,157$ & $2\,387\,510\,154\,649$ & $289 \cdot 8\,261\,280\,811 + 270$ & $8\,261\,280\,812$ \\
+$41$ & $1\,712\,201$ & $2\,931\,632\,264\,401$ & $289 \cdot 10\,144\,056\,278 + 59$ & $10\,144\,056\,279$ \\
+\hline
+\end{tabular}
+\tablacaption{Divisiones eucl\'ideas exactas de los cuatro escalones de la escalera algebraica.}
+\label{tab:divisiones1170}
+\end{center}
+
+\section{Paso 5: Contrapositivo de cierre, an\'alisis m\'odulo $5$ y s\'intesis del Teorema Maestro}
+
+Combinando los Pasos~1--4 se obtiene la declaraci\'on unificada \path{teorema_1170_maestro}: para toda qu\'intupla $(G, d', G_1, L_0, N_*) \in \mathbb{N}^5$ que satisfaga las cinco hip\'otesis del Teorema~\#1170 ($G = d' G_1$, $41\,761 \le G_1$, $5 \le d'$, $(5 \nmid G \implies 29 \le d')$ y $G^2 + 8 L_0^2 = 289 N_*$), se cumplen simult\'aneamente:
+\begin{enumerate}
+\item la cota general $150\,863\,419 \le N_*$ (Paso~1) y el salto $5\,075\,045\,408 \le N_*$ bajo $N_* \bmod 5 \in \{1, 4\}$ (Paso~3);
+\item la clasificaci\'on m\'odulo~$5$: $5 \mid G \implies N_* \bmod 5 \in \{0, 2, 3\}$, que bajo coprimalidad $\gcd(G, N_*) = 1$ se estrecha a $N_* \bmod 5 \in \{2, 3\}$ (Paso~2);
+\item los dos escalones superiores de la escalera algebraica: $37 \le d' \implies 8\,261\,280\,812 \le N_*$ y $41 \le d' \implies 10\,144\,056\,279 \le N_*$ (Paso~3).
+\end{enumerate}
+
+En forma contrapositiva (\path{escalera_cierre_37_y_41_y_contrapositivo_1170}), ninguna configuraci\'on de la rama $m_0 = 9$ con $41\,761 \le G_1$ y $5 \le d'$ puede existir en toda la franja finita
+\[
+1 \le N_* \le 150\,863\,418,
+\]
+sin necesidad de barrido computacional ni evaluaci\'on de residuos cuadr\'aticos. M\'as a\'un, en toda la franja $1 \le N_* \le 5\,075\,045\,407$ quedan excluidos de golpe todos los centros con $N_* \equiv 1, 4 \pmod 5$, dejando \'unicamente la subclase $5 \mid G$ con $N_* \equiv 2, 3 \pmod 5$ (ilustrada por el testigo exacto $N_* = 150\,865\,497 \equiv 2 \pmod 5$ del Paso~4).
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+La demostraci\'on completa est\'a certificada en dos archivos Lean~4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}), detallados en la Tabla~\ref{tab:axiomas1170}:
+\begin{itemize}
+\item \path{Teorema1170CierreM0Nueve150M5B.lean}: extracto puro del Teorema~\#1170 (\path{cierre_algebraico_m0_nueve_150M_y_5B}, axiomas \path{[propext, Classical.choice, Quot.sound]}).
+\item \path{Teorema1170CierreM0Nueve150M5BVerificado.lean}: incluye los cuatro motores estructurales y el \path{teorema_1170_maestro}, con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{|p{5.2cm}|p{5.6cm}|p{3.4cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas} \\
+\hline
+\path{cierre_algebraico_m0_nueve_150M_y_5B} & Teorema \#1170 oficial (Pasos~1--3). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{clasificacion_exacta_mod5_m0_nueve} & Clasificaci\'on m\'odulo $5$ (Paso~2). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{optimalidad_cotas_150M_y_5B} & Restos $223$ y $138$ (Pasos~1 y 3). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{escalera_cierre_37_y_41_y_contrapositivo_1170} & Escalones $37, 41$ y contrapositivo (Paso~3). & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{necesidad_hipotesis_teorema_1170} & Testigos $150\,865\,497$ y $1\,857$ (Paso~4). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{teorema_1170_maestro} & S\'intesis unificada del paquete. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean~4.36.0 + Mathlib.}
+\label{tab:axiomas1170}
+\end{center}
+
+\noindent\textbf{Cierre de alcance.} Quedan certificadas incondicionalmente las cotas $150\,863\,419 \le N_*$ y $5\,075\,045\,408 \le N_*$ (as\'i como los escalones $d' \ge 37, 41$ y la clasificaci\'on m\'odulo~$5$) del Teorema~\#1170. Permanecen abiertos el cierre global de $N_3$ y el problema $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}

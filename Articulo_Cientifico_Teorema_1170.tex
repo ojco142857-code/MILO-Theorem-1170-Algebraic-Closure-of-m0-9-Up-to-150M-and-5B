@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Cierre algebraico del sector $m_0 = 9$ hasta $N_* \le 150.863.418$ y $N_* \le 5.075.045.407$ sin barrido finito}\\[0.4em]
+\large Teorema \#1170 del \'Indice Maestro de MILO (\path{cierre_algebraico_m0_nueve_150M_y_5B})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026 (Honda, Tolima)}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del problema abierto de los cuadrados m\'agicos $3 \times 3$ de nueve cuadrados perfectos enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), se presenta el desarrollo algebraico completo y la certificaci\'on formal en Lean~4.36.0 + Mathlib del \textbf{Teorema \#1170 de MILO} (\path{cierre_algebraico_m0_nueve_150M_y_5B}, Secci\'on~8.81). En el sector $m_0 = 9$ gobernado por la ecuaci\'on diof\'antica $G^2 + 8 L_0^2 = 289 N_*$ con factorizaci\'on de escala $G = d' G_1$, $41\,761 \le G_1$, $5 \le d'$ y $(5 \nmid G \implies 29 \le d')$, el teorema establece de forma puramente algebraica ---sin barrido finito ni evaluaci\'on nativa--- las cotas inferiores $150\,863\,419 \le N_*$ en general y $5\,075\,045\,408 \le N_*$ cuando $N_* \bmod 5 \in \{1, 4\}$. Como extensi\'on estructural se formalizan cuatro motores: clasificaci\'on exacta m\'odulo~$5$ bajo $5 \mid G$ y coprimalidad, optimalidad exacta de los dos techos (restos eucl\'ideos $223$ y $138$), escalones superiores $d' \ge 37$ ($N_* \ge 8\,261\,280\,812$) y $d' \ge 41$ ($N_* \ge 10\,144\,056\,279$) junto con el contrapositivo de cierre, y testigos de necesidad de hip\'otesis verificados en SymPy y Lean~4.36.0.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos $3 \times 3$ de cuadrados, sector $m_0 = 9$, cierre algebraico sin barrido, congruencias m\'odulo $5$, escalera diof\'antica, Lean~4.36.0, Mathlib, Proyecto MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema de los cuadrados m\'agicos $3 \times 3$ de cuadrados perfectos exige determinar la existencia o imposibilidad de una matriz entera $3 \times 3$ de nueve cuadrados estrictamente positivos $+z^2 > 0$ ($z \in \mathbb{Z}_{>0}$), distintos y primitivos ($\gcd = 1$), cuyas ocho l\'ineas sumen $3 E$. El marco bibliogr\'afico de referencia incluye a Bremner~\cite{bremner}, Cain~\cite{cain}, Rome y Yamagishi~\cite{romeyamagishi} y Auel y Singer~\cite{auelsinger}.
+
+En el Proyecto MILO, tras el cierre incondicional de $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$), el ataque al nivel triprimo $N_3$ ($\omega(E) = 3$) condujo en la rama $17 \mid m_G$ al sector $m_0 = 9$, caracterizado por la ecuaci\'on
+\[
+G^2 + 8 L_0^2 = 289 N_*.
+\]
+Mientras la Secci\'on~8.80 hab\'ia cerrado el sector hasta $N_* \le 54\,309\,963$ por m\'etodos finitos, la Secci\'on~8.81 demostr\'o que el choque cuadr\'atico m\'odulo~$17$ fuerza un factor de escape $G = d' G_1$ con $41\,761 \le G_1$, $5 \le d'$ y $(5 \nmid G \implies 29 \le d')$. El Teorema~\#1170 traduce esa estructura en un salto algebraico inmediato hasta m\'as de $150$ millones en general y m\'as de $5\,075$ millones cuando $N_* \bmod 5 \in \{1, 4\}$.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#1170 (\path{cierre_algebraico_m0_nueve_150M_y_5B}).}
+Para todos $G, d', G_1, L_0, N_* \in \mathbb{N}$ tales que $G = d' G_1$, $41\,761 \le G_1$, $5 \le d'$, $(5 \nmid G \implies 29 \le d')$ y $G^2 + 8 L_0^2 = 289 N_*$, se verifican simult\'aneamente:
+\[
+150\,863\,419 \le N_* \qquad \text{y} \qquad \bigl(N_* \bmod 5 = 1 \lor N_* \bmod 5 = 4 \implies 5\,075\,045\,408 \le N_*\bigr).
+\]
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#1170 y sus motores cierran incondicionalmente el sector $m_0 = 9$ (bajo las hip\'otesis de escape de la Secci\'on~8.81) hasta $N_* \le 150\,863\,418$ en general y hasta $N_* \le 5\,075\,045\,407$ cuando $N_* \bmod 5 \in \{1, 4\}$. No cierran globalmente el nivel $N_3$ ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section{Mecanismo del salto algebraico y clasificaci\'on exacta m\'odulo $5$}
+
+El n\'ucleo del Teorema~\#1170 combina una desigualdad de monoton\'ia elemental con un filtro m\'odulo~$5$ completamente exacto sobre $G^2 + 8 L_0^2 = 289 N_*$:
+
+\begin{enumerate}
+\item \emph{Cota general ($150\,863\,419 \le N_*$):} De $5 \le d'$ y $41\,761 \le G_1$ sigue $G = d' G_1 \ge 5 \cdot 41\,761 = 208\,805$. Como $8 L_0^2 \ge 0$, resulta $289 N_* = G^2 + 8 L_0^2 \ge G^2 \ge 208\,805^2 = 43\,599\,528\,025$. La divisi\'on eucl\'idea exacta entrega
+\[
+208\,805^2 = 289 \cdot 150\,863\,418 + 223,
+\]
+de donde $289 N_* > 289 \cdot 150\,863\,418$ y por tanto $N_* \ge 150\,863\,419$.
+\item \emph{Filtro m\'odulo~$5$ (Motor~1, \path{clasificacion_exacta_mod5_m0_nueve}):} Si $5 \mid G$, entonces $G^2 \equiv 0 \pmod 5$. Como $L_0^2 \bmod 5 \in \{0, 1, 4\}$ y $8 \equiv 3 \pmod 5$, el miembro izquierdo cumple
+\[
+(G^2 + 8 L_0^2) \bmod 5 \in \{0, 3, 2\}.
+\]
+Por otro lado, $289 \equiv 4 \equiv -1 \pmod 5$, luego $(289 N_*) \bmod 5 = (-N_*) \bmod 5$. En consecuencia, $5 \mid G$ obliga a $N_* \bmod 5 \in \{0, 2, 3\}$. Si adem\'as $\gcd(G, N_*) = 1$, queda descartado $5 \mid N_*$, reduciendo exactamente a $N_* \bmod 5 \in \{2, 3\}$.
+\item \emph{Cota reforzada ($5\,075\,045\,408 \le N_*$):} Cuando $N_* \bmod 5 \in \{1, 4\}$, el filtro anterior fuerza $5 \nmid G$. Por hip\'otesis se activa $29 \le d'$, luego $G \ge 29 \cdot 41\,761 = 1\,211\,069$ y
+\[
+1\,211\,069^2 = 289 \cdot 5\,075\,045\,407 + 138 \implies N_* \ge 5\,075\,045\,408.
+\]
+\end{enumerate}
+
+\section{Conexi\'on con el choque cuadr\'atico m\'odulo $17$ en la Secci\'on 8.81}
+
+Para comprender por qu\'e el Teorema~\#1170 reemplaza todo barrido computacional hasta $N_* \le 150\,863\,418$ (y hasta $5\,075\,045\,407$ en las clases $N_* \equiv 1, 4 \pmod 5$), conviene recordar c\'omo emergen sus hip\'otesis dentro de \path{FORMAL_N3/CierreAlgebraicoM0Nueve_8_81.lean}:
+\begin{enumerate}
+\item En el sector $m_0 = 9$ coprimo ($\gcd(G, N_*) = 1$, $G$ impar, $17 \nmid G$), el sistema $K_1^2 + L_0^2 = G^2$ y $G^2 + 8 L_0^2 = 289 N_*$ fuerza autom\'aticamente $\gcd(K_1, L_0) = 1$ y excluye todo divisor primo $q \equiv 3 \pmod 4$ de $G$.
+\item Proyectando cualquier parametrizaci\'on pitag\'orica primitiva $(a, b)$ de $(K_1, L_0, G)$ sobre $\mathbb{Z}/17\mathbb{Z}$, la congruencia $G^2 + 8 L_0^2 \equiv 0 \pmod{17}$ obliga a que $G \bmod 17$ sea un \emph{no residuo cuadr\'atico} ($\neg\,\mathrm{IsSquare}(G : \mathrm{ZMod}\, 17)$).
+\item En cambio, el factor base $G_1$ de la descomposici\'on $G = d' G_1$ (acotado inferiormente por $41\,761 \le G_1$) es residuo cuadr\'atico m\'odulo~$17$. Por multiplicatividad del car\'acter cuadr\'atico, el factor de escape $d'$ debe ser no residuo cuadr\'atico m\'odulo~$17$, impar y sin primos $\equiv 3 \pmod 4$.
+\item Entre los enteros menores que $29$, los \'unicos candidatos impares sin primos $\equiv 3 \pmod 4$ son $1, 5, 13, 17, 25$. Como $1, 13, 17$ son cuadrados o m\'ultiplos de $17$ m\'odulo~$17$ (y $25 = 5^2$ es cuadrado m\'odulo~$17$), resulta forzosamente $5 \le d'$, y si $5 \nmid G$ entonces el menor candidato sobreviviente es $29$ (no cuadrado m\'odulo~$17$), dando $29 \le d'$.
+\end{enumerate}
+
+Como consecuencia contrapositiva directa (formalizada en el Motor~3), los $35$ testigos hist\'oricos registrados entre $N_* = 12\,551\,425$ y $N_* = 54\,309\,963$ en las Secciones~8.78--8.80 violan necesariamente la coprimalidad $\gcd(G, N_*) = 1$ (o el umbral de escape $5 \le d'$), quedando cerrados en bloque sin comprobaci\'on caso por caso.
+
+\section{Escalera algebraica superior, optimalidad y necesidad de hip\'otesis}
+
+La Tabla~\ref{tab:escalera1170} recoge los techos exactos de los dos escalones del Teorema~\#1170 ($d' \ge 5, 29$) y de los dos escalones siguientes ($d' \ge 37, 41$) formalizados en el Motor~3 (\path{escalera_cierre_37_y_41_y_contrapositivo_1170}), verificados en SymPy (\path{PRUEBAS/verificar_teorema_1170_sympy.py}).
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Escal\'on $d'$} & $G_{\min} = d' \cdot 41\,761$ & \textbf{Cociente $\lfloor G_{\min}^2 / 289 \rfloor$} & \textbf{Resto} & \textbf{Cota $N_* \ge$} \\
+\hline
+$5$ & $208\,805$ & $150\,863\,418$ & $223$ & $150\,863\,419$ \\
+$29$ & $1\,211\,069$ & $5\,075\,045\,407$ & $138$ & $5\,075\,045\,408$ \\
+$37$ & $1\,545\,157$ & $8\,261\,280\,811$ & $270$ & $8\,261\,280\,812$ \\
+$41$ & $1\,712\,201$ & $10\,144\,056\,278$ & $59$ & $10\,144\,056\,279$ \\
+\hline
+\end{tabular}
+\tablacaption{Escalera algebraica exacta en $G^2 + 8 L_0^2 = 289 N_*$ con $41\,761 \le G_1$.}
+\label{tab:escalera1170}
+\end{center}
+
+Adem\'as, el Motor~4 (\path{necesidad_hipotesis_teorema_1170}) demuestra la necesidad estricta de las hip\'otesis mediante dos testigos aritm\'eticos exactos:
+\begin{itemize}
+\item \emph{Sin $N_* \bmod 5 \in \{1, 4\}$:} la qu\'intupla
+\[
+(G, d', G_1, L_0, N_*) = (208\,805,\; 5,\; 41\,761,\; 274,\; 150\,865\,497)
+\]
+satisface $208\,805^2 + 8 \cdot 274^2 = 289 \cdot 150\,865\,497$ con $N_* \bmod 5 = 2$, cumpliendo $150\,863\,419 \le N_*$ pero quedando estrictamente por debajo de $5\,075\,045\,408$.
+\item \emph{Sin $41\,761 \le G_1$:} la qu\'intupla $(5, 5, 1, 259, 1\,857)$ satisface $5^2 + 8 \cdot 259^2 = 289 \cdot 1\,857$ con $N_* = 1\,857 < 150\,863\,419$.
+\end{itemize}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) concluy\'o con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}. La Tabla~\ref{tab:lean1170} resume cada declaraci\'on y los axiomas reportados por \path{#print axioms}.
+
+\begin{center}
+\small
+\begin{tabular}{|p{5.2cm}|p{5.6cm}|p{3.4cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas} \\
+\hline
+\path{cierre_algebraico_m0_nueve_150M_y_5B} & Enunciado oficial del Teorema \#1170 ($150\,863\,419 \le N_*$ y $5\,075\,045\,408 \le N_*$). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{clasificacion_exacta_mod5_m0_nueve} & Clasificaci\'on completa $5 \mid G \implies N_* \bmod 5 \in \{0, 2, 3\}$ ($\{2, 3\}$ bajo coprimalidad). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{optimalidad_cotas_150M_y_5B} & Divisiones exactas con restos $223$ y $138$ saturando ambos techos. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{escalera_cierre_37_y_41_y_contrapositivo_1170} & Escalones $d' \ge 37$ ($8.26\times 10^9$), $d' \ge 41$ ($1.01\times 10^{10}$) y contrapositivo. & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{necesidad_hipotesis_teorema_1170} & Testigos de necesidad $N_* = 150\,865\,497$ y $N_* = 1\,857$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{teorema_1170_maestro} & S\'intesis unificada del Teorema \#1170 y sus motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean~4.36.0 + Mathlib para el Teorema~\#1170.}
+\label{tab:lean1170}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297.
+\bibitem{cain} A. J. Cain, \emph{Three-by-three magic squares of squares}, manuscrito de referencia sobre el problema $9/9$.
+\bibitem{romeyamagishi} N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, prepublicaci\'on aritm\'etica sobre configuraciones de cuadrados.
+\bibitem{auelsinger} A. Auel y D. Singer, \emph{Arithmetic geometry of $3 \times 3$ magic squares of squares}, an\'alisis geom\'etrico de variedades asociadas.
+\bibitem{milo_fuente} Proyecto MILO, \path{FORMAL_N3/CierreAlgebraicoM0Nueve_8_81.lean}, l\'ineas 195--230 (Secci\'on~8.81), Honda, Tolima, Colombia, 2026.
+\bibitem{milo_demo} G. A. Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#1170 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_1170.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}
